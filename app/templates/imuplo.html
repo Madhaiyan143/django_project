@@ -1,0 +1,21 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<div class="container">
+
+{% for i in model %}
+<div class="card">
+
+<img src="{{ i.image.url }}">
+
+<h3>{{ i.tittle }}</h3>
+
+<form action="{% url 'delete_image' i.id %}" method="POST">
+{% csrf_token %}
+<button class="delete-btn">Delete</button>
+</form>
+
+</div>
+{% endfor %}
+
+</div>

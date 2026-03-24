@@ -1,0 +1,49 @@
+<h2>Add Person</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+<hr>
+
+<h2>Person List</h2>
+
+<table border="1" cellpadding="10">
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Date</th>
+<th>Update</th>
+<th>Delete</th>
+</tr>
+
+{% for i in data %}
+<tr>
+
+<td>{{i.name}}</td>
+<td>{{i.age}}</td>
+<td>{{i.phone}}</td>
+<td>{{i.email}}</td>
+<td>{{i.date}}</td>
+
+<td>
+<a href="{% url 'update_person' i.id %}">
+<button>Update</button>
+</a>
+</td>
+
+<td>
+<form action="{% url 'delete_person' i.id %}" method="POST">
+{% csrf_token %}
+<button type="submit">Delete</button>
+</form>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
